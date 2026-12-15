@@ -27,26 +27,27 @@
 <p>I built Overhead Radar with an agent because I wanted to pull out my phone, tap the plane above me, and see where it was going. We got the planes moving on a map, and I asked for departure and arrival at the top of the detail view. I figured we had most of what we needed by then.</p>
 <p><a href="https://www.faa.gov/air_traffic/technology/equipadsb/capabilities/ins_outs">ADS-B</a> gives the app things a plane reports about itself, including position, altitude and ground speed. To put two airports beside the dot, I needed another source. We loaded a route catalog into SQLite and looked up candidate airport pairs by callsign, the identifier that came in with the aircraft data. Then we checked whether the observed position and, when useful, direction of travel fit a candidate. If exactly one pair fit, the app could show a likely route.</p>
 
-<h2>One flight number, two directions</h2>
-<p><a href="https://guam.united.com/#flight-schedule">United's Guam timetable</a> lists UA176 from Guam to Chuuk and from Chuuk to Guam. That's the number on the ticket. On the map I'd look for the corresponding radio callsign, UAL176 in this example, and that pairing isn't always so tidy when one airline sells a seat on another airline's flight. If I'd used a dictionary with one route per number, whichever row I loaded last would have won. The dot could be in the right place while the detail panel pointed in the wrong direction.</p>
+<h2>One flight number, three legs</h2>
+<p><a href="https://guam.united.com/#flight-schedule">United's Guam timetable</a> lists UA176 from Guam to Chuuk. Look up the same number in the <a href="https://www.flightradar24.com/data/flights/ua176">dated flight history</a> and you'll see three legs on December 13 and 14, 2026: Guam to Pohnpei, Pohnpei to Chuuk, and Chuuk back to Guam. That night's departure from Guam was headed for Pohnpei. If I'd treated the Guam to Chuuk timetable row as a direct leg, I could have put the dot in the right place and sent the reader to the wrong airport.</p>
+<p>UA176 is the number in the timetable. To match an observation, I'd still need to tie its reported callsign to a specific leg. A flight number can carry across multiple legs, and a ticket can show the number of an airline other than the one flying the plane.</p>
 
 <section class="demo" id="comparison" aria-labelledby="comparison-title">
-<h3 id="comparison-title">What the app can show for the same callsign</h3>
-<p>These examples use United's published schedule and simulated aircraft observations.</p>
+<h3 id="comparison-title">What two sources can tell me about the same departure</h3>
+<p>These are two ways to read the December 13 Guam departure, using public records rather than live results from Overhead Radar.</p>
 <div class="route-comparison">
   <section aria-labelledby="schedule-case">
-    <h4 id="schedule-case">The track fits one direction</h4>
-    <p class="route-result">Likely route: Guam to Chuuk</p>
-    <p>Partway between the islands, the plane is moving toward Chuuk, so only one route fits. A dated departure record could confirm the scheduled leg, though it still wouldn't tell us where the plane actually landed.</p>
+    <h4 id="schedule-case">Dated leg record</h4>
+    <p class="route-result">Leg identified: Guam to Pohnpei</p>
+    <p>The record identifies the segment that left Guam that night and lists Pohnpei as its next stop.</p>
   </section>
   <section aria-labelledby="unknown-case">
-    <h4 id="unknown-case">Both directions fit</h4>
+    <h4 id="unknown-case">Passenger timetable only</h4>
     <p class="route-result">Route unknown</p>
-    <p>The plane is between the islands, but there’s no usable direction of travel. Both routes fit that position, so leave the airports blank and keep the reported dot on the map.</p>
+    <p>The Guam to Chuuk entry describes what a passenger can book. That row alone doesn’t tell me where the first leg lands, so I’d leave the airports blank.</p>
   </section>
 </div>
 </section>
-<p>The map's trail comes from positions we've received. The route label comes from the lookup. A plane can have a perfectly useful trail and no airports in its detail panel.</p>
+<p>The app today shows a likely route when one catalog entry fits the track. Those matches still need checking against dated leg records like this one. I can keep drawing the trail from reported positions even when I leave the route blank.</p>
 
 <h2>Measure what the app leaves blank</h2>
 <p>I had the agent sample New York traffic in three windows. It returned a likely route for 25 of 41 observations in the first window, 25 of 37 in the second, and 15 of 29 in the third. An aircraft could appear in more than one window. Of the 42 times it left the route blank, 34 had no catalog entry for the callsign. The other eight had entries that didn't fit the observed position or direction.</p>
