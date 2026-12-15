@@ -23,7 +23,7 @@ What I set up strings together:
 
 If you want to browse the files and sheets, head over to Github or Google Sheets. I’ll continue with a tutorial below the links.
 
-- [Github page](github.com/gabe-ochoa)
+- [Github page](https://github.com/gabe-ochoa)
 
 - [Google Sheets](https://docs.google.com/spreadsheets/d/1Hm5UL6oPZ49TPtTSb-miiPjQ8PhYO7WtUGtY_yfIFE0)
 
