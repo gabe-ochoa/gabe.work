@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dot was the easy part · Gabe Ochoa</title>
+<meta name="description" content="I built a flight map for planes overhead. Then I had to work out which airport to put next to the dot.">
+<link rel="canonical" href="https://gabe.work/ai/overhead-radar-routes/">
+<meta property="og:title" content="The dot was the easy part · Gabe Ochoa">
+<meta property="og:description" content="How Overhead Radar separates an observed track from a likely route.">
+<meta property="og:url" content="https://gabe.work/ai/overhead-radar-routes/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://gabe.work/assets/og.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/ai/playground.css">
+<link rel="stylesheet" href="comparison.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header"><nav class="nav" aria-label="Primary">
+<a class="nav__brand" href="/">Gabe Ochoa</a><a href="/ai/">How I use AI</a>
+</nav></header>
+<main id="content">
+<article>
+<h1>The dot was the easy part</h1>
+<p>I built Overhead Radar with an agent because I wanted to pull out my phone, tap the plane above me, and see where it was going. We got the planes moving on a map, and I asked for departure and arrival at the top of the detail view. I figured we had most of what we needed by then.</p>
+<p><a href="https://www.faa.gov/air_traffic/technology/equipadsb/capabilities/ins_outs">ADS-B</a> gives the app things a plane reports about itself, including position, altitude and ground speed. To put two airports beside the dot, I needed another source. We loaded a route catalog into SQLite and looked up candidate airport pairs by callsign, the identifier that came in with the aircraft data. Then we checked whether the observed position and, when useful, direction of travel fit a candidate. If exactly one pair fit, the app could show a likely route.</p>
+
+<h2>One flight number, two directions</h2>
+<p><a href="https://guam.united.com/#flight-schedule">United's Guam timetable</a> lists UA176 from Guam to Chuuk and from Chuuk to Guam. That's the number on the ticket. On the map I'd look for the corresponding radio callsign, UAL176 in this example, and that pairing isn't always so tidy when one airline sells a seat on another airline's flight. If I'd used a dictionary with one route per number, whichever row I loaded last would have won. The dot could be in the right place while the detail panel pointed in the wrong direction.</p>
+
+<section class="demo" id="comparison" aria-labelledby="comparison-title">
+<h3 id="comparison-title">What the app can show for the same callsign</h3>
+<p>These examples use United's published schedule and simulated aircraft observations.</p>
+<div class="route-comparison">
+  <section aria-labelledby="schedule-case">
+    <h4 id="schedule-case">The track fits one direction</h4>
+    <p class="route-result">Likely route: Guam to Chuuk</p>
+    <p>Partway between the islands, the plane is moving toward Chuuk, so only one route fits. A dated departure record could confirm the scheduled leg, though it still wouldn't tell us where the plane actually landed.</p>
+  </section>
+  <section aria-labelledby="unknown-case">
+    <h4 id="unknown-case">Both directions fit</h4>
+    <p class="route-result">Route unknown</p>
+    <p>The plane is between the islands, but there’s no usable direction of travel. Both routes fit that position, so leave the airports blank and keep the reported dot on the map.</p>
+  </section>
+</div>
+</section>
+<p>The map's trail comes from positions we've received. The route label comes from the lookup. A plane can have a perfectly useful trail and no airports in its detail panel.</p>
+
+<h2>Measure what the app leaves blank</h2>
+<p>I had the agent sample New York traffic in three windows. It returned a likely route for 25 of 41 observations in the first window, 25 of 37 in the second, and 15 of 29 in the third. An aircraft could appear in more than one window. Of the 42 times it left the route blank, 34 had no catalog entry for the callsign. The other eight had entries that didn't fit the observed position or direction.</p>
+<p>That tells me where to look. I had been asking whether I needed a better position feed, but a faster dot still wouldn't give me those 34 missing lookups. It also tells me what I haven't measured: I haven't checked the suggested routes against independent flight records, so those counts can't tell me how often the airports were right.</p>
+<p>The next test is small enough to do by hand. Take five planes where the app showed a route and five where it didn't. Check each against a dated record for that leg, and keep a separate tally for records I couldn't verify. I'd do that before paying for route data. Ten records won't give me a reliable accuracy rate, but they can tell me if I'm even joining the right things, like whether a record names the next landing or the final stop on a trip with two legs.</p>
+</article>
+</main>
+<footer class="site-footer"><p>Gabe Ochoa · <a href="/ai/">All AI stories</a></p></footer>
+</body>
+</html>
