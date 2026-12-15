@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Most things my agent notices aren’t worth a notification · Gabe Ochoa</title>
+<meta name="description" content="A healthy check, a presale that was about to close, and a support note that needed me to sign in.">
+<link rel="canonical" href="https://gabe.work/ai/when-an-agent-should-stay-quiet/">
+<meta property="og:title" content="Most things my agent notices aren’t worth a notification">
+<meta property="og:description" content="A healthy check, a short ticket window and a refund that couldn’t move without me.">
+<meta property="og:url" content="https://gabe.work/ai/when-an-agent-should-stay-quiet/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://gabe.work/assets/og.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/ai/playground.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header"><nav class="nav" aria-label="Primary">
+<a class="nav__brand" href="/">Gabe Ochoa</a><a href="/ai/">How I use AI</a>
+</nav></header>
+<main id="content">
+<article>
+<h1>Most things my agent notices aren’t worth a notification</h1>
+<p>A soccer club emailed me about extra tickets for a match. I’d asked about getting a second spot earlier in the year, and this time there was a way to bring someone to one match without deciding what I wanted to do for the whole season. The email came in during the workday, and the presale was due to close that afternoon.</p>
+<p>My agent put it in front of me while there was still time. It gave me the code and suggested checking what my account already included before I bought anything. Public sale was due to start the next day, so the presale wasn’t my last shot.</p>
+<p>That was a good interruption. The same day, the agent checked my homelab over and over and left me alone.</p>
+
+<h2>I can look up the checks later</h2>
+<p>The homelab has a small <a href="/ai/homelab-health/">read-only health check</a>. The agent can record that it ran, when it ran, and what it found. If the check passes again, I can still look up the result. It doesn't need a phone notification or a line in my morning report. If a check fails and the retry still shows something I can act on, that's a different message. And if the agent can't run the check, I want that recorded as a missing result, because it doesn't know whether anything is healthy.</p>
+<p>That record is how I tell the difference between an agent that stayed quiet and one that stopped working. I can look at the last successful check when I care, instead of getting proof of life every time it runs. That only works while the checks keep running. If I need an alert when the monitor itself goes quiet, I need a separate check that can notice when the record gets stale.</p>
+
+<h2>Sometimes I’m the next step</h2>
+<p>I asked the agent to find out when I’d be reimbursed for two canceled shipping labels. It found the original notices, figured out which two charges belonged to the cancellation requests and drafted a short note for support. I approved the note. The seller portal still needed me to sign in.</p>
+<p>At that point the useful update fit in one line: sign in to the seller portal so the approved note can go out. The refunds weren’t confirmed and the note hadn’t been sent. This one could wait for the morning report if I was away. I wanted the sign-in step when we were already working on it, with the draft ready and my approval still attached.</p>
+
+<section class="demo" id="examples" aria-labelledby="examples-title">
+<h2 id="examples-title">What would make me send a message?</h2>
+<p>These are simplified examples. Open each one to see what I’d want the agent to do.</p>
+<details><summary>The health check passes again</summary>
+<p>Record the result. If there’s an open failure I was already told about, a verified recovery can close that loop. Otherwise, stay quiet.</p></details>
+<details><summary>An extra ticket is available before the presale ends</summary>
+<p>Send one note while I can still use it. Include the cutoff the source actually gives and what I should check before spending.</p></details>
+<details><summary>The approved support note still needs my sign-in</summary>
+<p>Bring me the sign-in step and say the note is still unsent. Keep the approved note with the task. Before sending later, recheck whether a refund has posted or anything else has changed.</p></details>
+</section>
+
+<h2>The first run is the easy one</h2>
+<p>When I set up a watch now, I want to know what happens the second time it sees the same thing. Compare the result with the last one. If there's a deadline, ask what I lose by waiting for the <a href="/ai/morning-report/">morning report</a>. If the agent needs me, have it do the parts it can do first and leave me the one step it can't.</p>
+<p>The check I'd run before leaving it on: give it the same result twice, then give it a failed read, then a real change. I want the repeat in the log, an unresolved loss of visibility flagged on its own terms, and the real change on my phone only if there’s something useful I can do with it.</p>
+</article>
+</main>
+<footer class="site-footer"><p>Gabe Ochoa · <a href="/ai/">All AI stories</a></p></footer>
+</body>
+</html>
